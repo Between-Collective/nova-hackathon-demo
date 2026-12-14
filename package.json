@@ -1,0 +1,29 @@
+{
+  "name": "nova-chatbot-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app.cjs",
+    "test": "node app.cjs --test && node workspace.test.cjs",
+    "demo:red": "node app.cjs --red",
+    "test:live": "node live.test.cjs",
+    "test:delete": "node delete.test.cjs",
+    "orbit": "node settings.cjs",
+    "test:storage": "node storage.test.cjs",
+    "evaluate": "node evaluate.cjs",
+    "test:vision": "node vision.test.cjs",
+    "test:replay": "node replay.test.cjs",
+    "doctor": "node doctor.cjs"
+  },
+  "dependencies": {
+    "embedded-postgres": "17.12.0-beta.19",
+    "pdf-parse": "2.4.5",
+    "pdfkit": "0.21.0",
+    "pg": "8.23.1"
+  },
+  "engines": {
+    "node": ">=22.3.0"
+  },
+  "author": "Jake Bourne",
+  "description": "A local NOVA Hackathon workshop on AI tools, data access and PostgreSQL permissions."
+}

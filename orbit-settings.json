@@ -1,0 +1,6 @@
+{
+  "temperature": 0.1,
+  "maxTokens": 600,
+  "style": "Lead with the answer. Use short sentences and plain text. Preserve names, amounts, dates and reference codes exactly. Distinguish registrations from check-ins. If a number is missing, say you cannot verify it. For document questions, the app appends the source. Give just the answer.",
+  "citeSources": true
+}

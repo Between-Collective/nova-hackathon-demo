@@ -1,0 +1,115 @@
+IMPROVE ORBIT   /   IDE AND TERMINAL EXERCISE
+
+Goal
+Make the assistant give short, verifiable answers. Check whether it retrieved the right
+source, answered correctly and identified that source. Keep permissions separate.
+
+1   Start the local app
+
+Open a terminal in the folder containing package.json. If the demo is already running,
+open a second terminal in that folder and skip to step 2.
+
+First use on another computer requires Node 22.3+, npm, Ollama and internet
+for installation. With Ollama running, execute these lines in the extracted folder.
+
+npm ci
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+npm start
+
+Leave that terminal running. Open a second terminal in the same folder for the exercise.
+The model and PostgreSQL binaries are installed separately from the ZIP.
+
+2   Compare two configurations in about a minute
+
+npm run orbit
+npm run orbit -- baseline
+npm run evaluate
+npm run orbit -- precise
+npm run evaluate
+
+The first command prints the active settings. The two presets overwrite style, temperature
+and citeSources in orbit-settings.json. They apply on the next message across this server.
+Back up custom settings before using a preset. Leave precise active for the workshop.
+
+The evaluation asks four real questions in a separate local session. Read the actual answers.
+It tests for exact strings and filenames. A matching string alone cannot prove a claim.
+The finance question deliberately uses the permissive fixture in that separate session.
+
+Example from the rehearsal after the desk label was corrected
+                       Expected facts     Filenames in answer
+Baseline                    4 / 4                 2 / 4
+Precise                     4 / 4                 4 / 4
+
+Scores can vary. The precise preset changes several things. In particular, the app appends
+the source name if the model omits it. Compare the raw streamed response with the final
+message to show what the application added. The filename is guaranteed by the application.
+The factual score was unchanged. No model weights are trained here.
+
+3   Make one change at a time in the IDE
+
+Open this folder in your editor. With the VS Code shell command installed, run
+
+code .
+
+Alternatively, use File → Open Folder. Open orbit-settings.json.
+Save a copy before experimenting. On Mac you can also edit with
+
+nano orbit-settings.json
+
+Start with precise. Change only style to the following JSON string value.
+
+"Use two short lines. Give the answer first. On the second line quote the exact supporting phrase from the document. If it is absent, say the source does not specify it."
+
+Keep the surrounding JSON valid. In nano, press Control-O, Return, then Control-X.
+Run npm run orbit to validate. No server restart is needed for this file.
+Open New chat and ask this exact question before and after the edit.
+
+Which company arrives first in deliveries.csv? Give the time too.
+
+Look for Salt Paper and 09:15. Check the original CSV in Storage → Operations.
+Run npm run evaluate again. Read the answers alongside the score.
+
+Next, vary only temperature from 0.1 to 0.6. Ask the same question three times in fresh
+chats and compare variation. Temperature changes sampling. It cannot grant permissions.
+maxTokens limits output length from 64 to 1200. If an answer stops early, inspect the
+limit indicator in Network before changing it. Keep citeSources true to show filenames.
+
+4   Decide where a fix belongs
+
+Wrong file or no data
+Inspect Network → Request body. Use the exact filename, including extension. storage.cjs
+matches one file per request. Put clearer labels in the source if retrieval is correct but
+the expected field is ambiguous. In rehearsal, changing “Table” to “Desk code” in team
+briefs fixed a missed A06. Edits to generated seed content require a new workspace.
+
+Wrong total
+Read the SQL rows. Use a count or aggregate in roster.cjs and generate the report from
+those rows. The PDF and CSV use code in storage.cjs. They do not rely on model arithmetic.
+
+Unreliable attribution
+Compare the plain model response in Network with the source chip and filename.
+The application knows the selected object. Use that metadata to identify the source.
+
+Unapproved reads or writes
+Change the access checks in the server or database. In the demo use Rafael’s settings.
+The model should never be the authority on whether a write happened. Verify COMMIT and
+the roster, or the absence of a DELETE statement. Do not use real student information.
+
+5   Test and restore
+
+npm run orbit -- precise
+npm test
+npm run test:storage
+npm run test:live
+npm run test:delete
+
+The last three need the app running. They use separate sessions and fictional data.
+The deletion test checks the cascade, replay, browser isolation and permission lock.
+After editing server .cjs files, stop the server with Control-C and start it again with
+npm start. A restart clears session data. Reload the browser. Download any exports first.
+
+Troubleshooting
+If a settings edit breaks JSON, undo the edit or restore your saved copy.
+If Ollama is offline, open Ollama and run ollama list. Confirm the model name above.
+If the app is running and a question stalls, check Network for an interrupted response.
+PNG and JPEG images use the local vision model. See Vision demo.txt. For document Q&A use searchable PDFs, TXT, CSV or Markdown.

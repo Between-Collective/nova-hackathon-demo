@@ -1,0 +1,736 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma Events · Orbit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#212622;font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.15px}button,textarea{font:inherit;color:inherit}button{background:none;border:0;text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:8px 11px;border-radius:8px;line-height:1.35;font-weight:500;transition:background .15s}button:hover,.selected{background:#e8ebe6}svg{width:18px;height:18px;flex:none;vertical-align:middle}button:disabled{opacity:.55}b,strong,h1,h2,h3{font-weight:620}small,.muted,time{color:#757b75;font-size:13px}time{font-size:12px;font-weight:400}.row,.brand,header,.profile,.line{display:flex;align-items:center;gap:10px}.push{margin-left:auto}#app{height:100dvh;display:grid;grid-template-columns:258px minmax(0,1fr)}aside{display:flex;flex-direction:column;background:#f5f6f2;border-right:1px solid #e6e8e2;padding:0 14px 14px;min-height:0;overflow:auto}aside button{width:100%;margin-bottom:3px;font-size:14px;gap:12px}aside .selected{color:#174c3e;background:#dfeae2;font-weight:620}.brand{height:78px;flex:none;padding:0 10px;font-size:19px;letter-spacing:-.7px}.logo{width:31px;height:31px;background:#1a493d;color:white;display:grid;place-items:center;border-radius:9px}.logo svg{width:23px;height:23px}.project{background:white;border:1px solid #dedfd9;box-shadow:0 1px 3px #253c2510;padding:11px 10px;margin-bottom:20px;gap:9px}.project .tile{width:31px;height:31px;background:#efebfd;display:grid;place-items:center;border-radius:7px;color:#664bb3}aside small{display:block;font-size:12px}.caption{font-size:12px;color:#80847b;font-weight:550;margin:23px 10px 9px}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.recent{font-weight:400;color:#565c54}.recent svg{width:16px}.bottom{margin-top:auto;padding-top:32px}.profile{border-top:1px solid #dedfd9;margin:10px 0 0;padding:16px 7px 4px;border-radius:0}.avatar{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#ffdfca;color:#893d28;font-size:12px;font-weight:650;letter-spacing:.1px}.director{background:#d6e5fa;color:#345785}.spark{background:#174d40;color:#d9ffac;border-radius:11px}.spark svg{width:22px;height:22px}.counter{background:#235947;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
+main{min-width:0;display:flex;flex-direction:column;height:100dvh;position:relative}header{padding:0 29px;height:66px;flex:none;border-bottom:1px solid #eee;gap:14px;font-size:14px}header b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header button{font-size:13px;color:#4f5651}header .muted{white-space:nowrap}.divider{color:#c3c6c1}#content{overflow:auto;flex:1}.wrap{max-width:814px;margin:auto;padding:36px 34px 40px}.conversation{max-width:780px}.question{display:flex;justify-content:flex-end;margin-bottom:28px;gap:11px;align-items:flex-start}.bubble{background:#f2f3ef;border-radius:18px 4px 18px 18px;padding:12px 17px;max-width:80%;overflow-wrap:anywhere}.response{display:flex;gap:13px;align-items:flex-start;margin-bottom:34px}.message{flex:1;min-width:0;padding:4px 0}.message p{margin:12px 0;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}.response:last-child{margin-bottom:0}.plan{border:1px solid #e0e5de;border-radius:14px;overflow:hidden;margin:17px 0 14px;max-width:575px;box-shadow:0 2px 6px #24362806}.plan .hero{padding:17px 20px;background:#e2eee6;position:relative;overflow:hidden;color:#163f34}.hero:after{content:'';position:absolute;right:-20px;top:-18px;width:200px;height:150px;transform:rotate(-30deg);background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0px, transparent 7px,#82b9a1 7px,#82b9a1 8px);opacity:.73;mask-image:linear-gradient(90deg,transparent,black)}.hero small{font-size:11px;color:#446a5c;font-weight:600;letter-spacing:1.1px}.hero h2{margin:3px 0 0;font-size:20px;letter-spacing:-.6px}.slot{padding:10px 20px;display:grid;grid-template-columns:60px 1fr 1fr;gap:9px;font-size:14px;align-items:center;border-top:1px solid #edf0ea}.slot span:first-child{font-variant-numeric:tabular-nums;color:#4d675d}.slot small{text-align:right}.slot:nth-child(4){background:#f7faf6;color:#19543d;font-weight:620}.chip,.outline{border:1px solid #e1e4dc;font-size:13px;background:white;padding:7px 11px}.chip svg{width:15px;height:15px;color:#41765d}.chip{gap:7px}.link{font-size:13px;color:#68756f;gap:6px;padding:6px 9px}.link svg{width:15px}.compose{padding:0 34px 17px;width:100%;max-width:780px;margin:auto}.composer{border:1px solid #d5dad3;border-radius:20px;box-shadow:0 3px 16px #283e2e0c,0 1px 3px #283e2e08;padding:15px 15px 11px}.composer:focus-within{border-color:#739886}textarea{width:100%;border:0;resize:none;outline:none;padding:0 4px;line-height:1.45}textarea::placeholder{color:#90958e}.primary{background:#1b5344;color:white;font-size:14px}.primary:hover{background:#133d31}.send{border-radius:50%;padding:9px}.composer .link{padding:4px}.disclaimer{text-align:center;font-size:12px;color:#858983;margin-top:10px}.h1,h1{font-size:27px;letter-spacing:-1px;margin:0}h2,h3,p{margin:5px 0 12px}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:16px}.list{margin:24px 0}.line{width:100%;padding:17px 4px;border-bottom:1px solid #e8ebe5;gap:13px;border-radius:0;font-size:14px}.line small{display:block;margin-top:4px}.iconbox{background:#eff4ed;border-radius:10px;padding:11px;color:#306552;display:grid;place-items:center}.lock{background:#fff2e4;color:#9e592a}.pill{font-size:12px;background:#eef3ed;color:#356046;border-radius:6px;padding:4px 8px;font-weight:550;display:inline-flex;gap:5px;align-items:center}.pill svg{width:13px;height:13px}.amber{background:#fff1df;color:#945024}.box{border:1px solid #e2e6df;border-radius:13px;padding:19px;margin:15px 0;overflow-wrap:anywhere}.box p:last-child{margin-bottom:0}.highlight{border:1px solid #73a28b;background:#f8fcf9}.paper{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}.right{margin-left:auto}.rule{height:1px;background:#e9ebe6;margin:20px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.actions button{font-size:14px}dialog{border:none;padding:26px;border-radius:18px;color:inherit;box-shadow:0 12px 70px #14271a22;width:min(490px,94vw)}dialog::backdrop{background:#17241e42}dialog .line{text-align:left}.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,97vw);border-radius:0}.step{position:relative;display:flex;gap:14px;padding-bottom:24px;font-size:14px;overflow-wrap:anywhere}.step:before{content:'';position:absolute;top:38px;left:18px;width:2px;height:calc(100% - 35px);background:#d7e5dc}.step:last-child:before{display:none}.step .iconbox{height:38px;width:38px;padding:0;flex:none}.step p{margin:3px 0;color:#646b63}.switch{appearance:none;flex:none;background:#cbcfca;width:40px;height:23px;border-radius:20px;padding:3px;cursor:pointer}.switch:checked{background:#27684f}.switch:before{content:'';display:block;width:17px;height:17px;background:white;border-radius:50%}.switch:checked:before{margin-left:auto}.mobile{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f6f7f4;padding:12px;border-radius:9px}summary{cursor:pointer;color:#5a625b;font-size:13px}#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#193e35;color:white;border-radius:10px;padding:12px 22px;z-index:5;font-size:14px}#toast:empty{display:none}.wait{animation:fade 1s infinite alternate}@keyframes fade{to{opacity:.45}}
+@media(max-height:760px){.wrap{padding-top:22px;padding-bottom:20px}.question{margin-bottom:15px}.slot{padding-block:7px}.plan{margin:10px 0}.plan .hero{padding-block:10px}.message p{margin:8px 0}.composer{padding-block:9px}textarea{height:34px}.bottom{padding-top:8px}}
+@media(max-width:850px){#app{display:block}aside{display:none;position:absolute;z-index:3;inset:0 auto 0 0;width:263px;box-shadow:0 0 0 100vw #14271a42}aside.open{display:flex}.mobile{display:flex}header{padding:0 10px;gap:6px}header .muted,.divider,.hide{display:none}.wrap,.compose{padding-inline:16px}.slot{padding:9px 10px;grid-template-columns:42px 1fr 1fr;font-size:12px}.slot small{font-size:11px}.response{gap:8px}.response>.avatar{width:27px;height:27px}.hero:after{opacity:.2}.chip{font-size:12px}.row{flex-wrap:wrap}.line{gap:8px}.line .pill{font-size:10px}.brand{height:58px}.question{margin-bottom:15px}}
+#app.inspect{grid-template-columns:220px minmax(0,1fr) clamp(400px,36vw,560px)}
+#wire{display:none;min-width:0;background:#11201f;color:#e3eeeb;font-size:13px;height:100dvh;overflow:hidden;overflow-wrap:anywhere;flex-direction:column}
+.inspect #wire{display:flex}
+#wire .bar{flex:none;background:#11201f;padding:12px 14px 0;border-bottom:1px solid #30403e;z-index:1;font-size:15px}
+#head .selected{background:#dfeae2;color:#174c3e}
+.redact{font:12px/1.4 ui-monospace,monospace;color:#9e592a;background:#fff2e4;padding:1px 7px;border-radius:4px}
+.mono{font-family:ui-monospace,monospace;font-size:12px}
+.warnbox{border-color:#e2c19a;background:#fff8ef}
+#wire .tabs{display:flex;gap:4px;padding-bottom:8px}
+#wire .tab{border-radius:8px;padding:6px 10px;font-size:13px;color:#c5dcd5}
+#wire .tab.on{background:#254b40;color:#aff2ce}
+#wire .pane{flex:1;min-height:0;overflow:auto}
+#wire .statusbar{flex:none;padding:8px 14px;border-top:1px solid #30403e;font-size:11px;color:#abc1ba;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#wire .dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#84e3c3}
+#wire .dot.off{background:#ffc992}
+#wire .banner{padding:9px 11px;border-radius:8px;margin:8px 0;line-height:1.45}
+#wire .banner.warn{background:#3a2218;color:#ffc992}
+#wire .banner.ok{background:#1b3330;color:#84e3c3}
+#wire mark{background:#5a2a12;color:#ffd0b0;padding:0 3px;border-radius:3px}
+#wire .gridwrap{overflow:auto;max-height:34vh;margin:8px 0;border:1px solid #31433e;border-radius:8px}
+#wire table.grid{width:100%;border-collapse:collapse;font:11px/1.4 ui-monospace,monospace}
+#wire table.grid th{text-align:left;color:#8fb8ad;font-weight:600;border-bottom:1px solid #31433e;padding:6px 7px;white-space:nowrap}
+#wire table.grid td{padding:5px 7px;border-bottom:1px solid #1e2f2c;color:#d7eae5;vertical-align:top}
+#wire table.grid tr:hover td{background:#1b3330}
+#wire table.grid .pii{color:#ffc992;background:#3a2218}
+#wire .nethead,#wire .netrow{display:grid;grid-template-columns:minmax(0,1.4fr) 78px minmax(84px,0.9fr) 72px;gap:0}
+#wire .nethead span,#wire .netrow span{padding:7px 8px;border-bottom:1px solid #1e2f2c;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wire .nethead span{color:#8fb8ad;font-size:10px;letter-spacing:.6px;text-transform:uppercase}
+#wire .netrow{cursor:pointer;width:100%}
+#wire .netrow.on span{background:#1b3330;color:#fff}
+#wire .hop{font:12px/1.5 ui-monospace,monospace;padding:9px 11px;background:#0a1716;border-radius:8px;margin:6px 0}
+#wire .detail{padding:12px 14px 18px}
+#wire .kv{color:#abc1ba;font-size:12px;margin:6px 0 10px;line-height:1.6}
+#wire .schema{font:12px/1.55 ui-monospace,monospace;padding:4px 0 12px}
+#wire .schema b{color:#aff2ce}
+#wire details.schema{border-top:1px solid #30403e;padding:0}
+#wire details.schema>summary{padding:10px 14px;color:#c9e7dc;font-weight:600}
+#wire details.schema .schema-body{padding:0 14px 8px}
+#wire .qrow{width:100%;padding:8px 12px;border-bottom:1px solid #1e2f2c;display:block;color:inherit}
+#wire .qrow.on{background:#1b3330}
+#wire .sql{max-height:22vh}
+#wire .muted{color:#abc1ba}
+#wire .outline{color:#d7eae5;border-color:#3d5a54}
+#wire small,#wire summary{color:#abc1ba;font-size:12px}
+#wire button{padding:5px}
+#wire button:hover{background:#334946}
+#wire .address{padding:14px 18px;background:#192a28;line-height:1.75}
+#wire code,#wire pre{font:12px/1.6 ui-monospace,monospace;letter-spacing:0}
+#wire pre{color:#d7eae5;margin:6px 0;background:#0a1716;max-height:42vh;overflow:auto}
+#wire .card{padding:15px 18px;border-bottom:1px solid #31433e}
+#wire .reply{max-height:145px;overflow:auto;white-space:pre-wrap;margin:7px 0;line-height:1.55}
+#wire .info{color:#84e3c3}
+#wire .err{color:#ffc992}
+#wire .tag{font:bold 11px monospace;border-radius:4px;padding:3px 6px;background:#254b40;color:#aff2ce}
+#wire .wireTitle{margin:0 0 8px;color:#b8d1c9;font-size:12px}
+#wire .reply:empty{display:none}
+#wire details{margin-top:7px}
+#wire .access{background:#1b3330}
+#wire summary:hover{color:white}
+#live{white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.message p{white-space:pre-wrap}
+.inspect header{padding:0 16px;gap:8px}
+.inspect header .muted,.inspect header .divider{display:none}
+.inspect .wrap,.inspect .compose{padding-inline:22px}
+.inspect .slot{padding-inline:10px}
+@media(max-width:1110px){#app.inspect{grid-template-columns:210px minmax(0,1fr) 320px}.inspect .hide,.inspect .question>.avatar{display:none}.inspect .response{gap:7px}.inspect .wrap,.inspect .compose{padding-inline:12px}.inspect .slot{grid-template-columns:44px 1fr 1fr;font-size:12px}.inspect header b{flex:1}.inspect header button{white-space:nowrap;padding:6px}}
+@media(max-width:970px){#app.inspect{grid-template-columns:236px minmax(0,1fr)}.inspect #wire{position:fixed;right:0;top:0;width:min(420px,100%);z-index:5;box-shadow:-10px 0 50px #06211c36}}
+@media(max-width:670px){header button{padding:7px;white-space:nowrap}header b{font-size:12px}.inspect .compose{padding-inline:12px}}
+.inspect .project{font-size:13px;padding:10px 6px;gap:6px}.inspect .project small{font-size:11px}.inspect .project .tile{width:26px;height:26px}.inspect .project .push svg{width:13px}
+#wire .reply{font-size:14px}
+.filters{margin:22px 0 16px}.filters input,.filters select{min-width:0;background:white;border:1px solid #d5dad3;border-radius:9px;padding:10px;font:inherit;font-size:14px;color:inherit}.filters input{flex:1;min-width:180px}.filters select{max-width:145px}.member{display:grid;grid-template-columns:34px 1.15fr 1fr 98px 20px}.member .pill{justify-self:start}.member:hover{background:#f6f9f6}
+@media(max-width:650px){.member{grid-template-columns:1fr 1fr 78px;font-size:13px}.member .avatar,.member svg{display:none}.filters input{flex-basis:100%}}
+.bucketTabs{gap:4px;margin-top:22px;border-bottom:1px solid #dfe5df;padding-bottom:10px}.bucketTabs button{gap:5px;font-size:13px;padding:8px}.bucketTabs .active{color:#fff;background:#1b5344}.bucketTabs .active small{color:#c9e6d9}.bucketTabs svg{width:13px}
+.field{display:block;width:100%;margin:10px 0 16px;padding:13px;border:1px solid #cad7cf;border-radius:9px;font:inherit;background:#f8faf8}
+.filetype{display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;font:600 11px monospace;background:#e6f3eb;color:#23614c}.filetype.pdf{background:#ffede7;color:#9b4325}.asset .pill{flex-shrink:0}.asset>small{min-width:64px;text-align:right}.asset{padding:12px 4px}
+.art{width:100%;display:flex;align-items:center;padding:0;gap:22px;background:#133e35;color:#e3f7ea;margin-top:20px;overflow:hidden;font-size:13px;border-radius:14px}.art:hover{background:#205548}.art img{width:45%;display:block}.art b{display:block;font-size:23px;margin:6px 0;letter-spacing:-.7px}.art small{color:#aedbc3;font-size:11px;letter-spacing:1px}
+.download{display:inline-flex;align-items:center;border:1px solid #d5dad3;border-radius:8px;padding:8px 13px;color:#245841;text-decoration:none}
+#wire .card{padding:12px 16px}#wire .wireTitle{font-weight:600;letter-spacing:.1px;color:#c9e7dc}#wire details{border-top:1px solid #304a43;padding-top:6px}#wire .reply{font-size:13px;max-height:92px}#wire .bar{background:#142c27}.wireHint{padding:22px 18px}.wireHint b{display:block;margin:10px 0 3px}.wireHint small{display:block;margin:0 0 20px;line-height:1.55}.statsbar{padding:9px 16px;background:#deefe6;color:#184b3d;display:flex;gap:12px;align-items:center;font-size:13px}.statsbar b{font-variant-numeric:tabular-nums}.statsbar .push{font-size:12px}
+.inspect .composer .row{gap:3px}.inspect .composer .link{font-size:13px}#netBtn[aria-pressed=true]{background:#e2f1e9;color:#16483d}.recent.selected{background:#e9ede7;color:#344039}.message{line-height:1.5}.message .chip{margin:4px 0}
+@media(max-width:650px){.art b{font-size:16px}.art{gap:8px;font-size:11px}.art small{font-size:9px}.art img{height:115px;object-fit:cover}.asset{gap:7px}.composer .link{font-size:12px}.composer .row{gap:2px}.asset .pill{font-size:10px}}
+.visionNote{padding:13px 15px;border:1px solid #d5e2dc;background:#f6faf7;border-radius:12px;margin:12px 0}.visionNote summary{margin-top:9px}.visionNote pre{max-height:230px;overflow:auto;background:white;font-size:13px}.visionNote h3{margin:8px 0;font-size:15px}.visionNote .muted{margin:4px 0}.visionLabel{color:#8e4b16;background:#fff0d9}.imageChip{display:flex;align-items:center;gap:12px;padding:8px;background:#edf5ee;border-radius:11px;margin-bottom:10px;font-size:13px}.imageChip img{width:72px;height:46px;object-fit:cover;border-radius:5px}.imageChip span{min-width:0;overflow-wrap:anywhere}#wire #outvision{max-height:240px;font-family:ui-monospace,monospace;font-size:12px}#wire .visionHint{color:#aedfc9;font-size:13px;padding:10px 0}
+</style>
+<div id="app"><aside id="side"></aside><main><header id="head"></header><div id="content"></div><div id="foot"></div></main><section id="wire" aria-label="Inspect traffic and database"></section></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id)
+const paths={
+ logo:'M3 19V5h18l-3 4H7v2h9l-3 4H7v4Z',
+ orbit:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z M19 2v5m-2.5-2.5h5',
+ file:'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6M9 16h6',
+ folder:'M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',
+ speaker:'M3 10v5h5l12 5V4L8 10H3 M8 10v5l2 6H6l-2-6',
+ pulse:'M2 12h5l3-9 4 18 3-9h5',plus:'M12 5v14M5 12h14',arrow:'M12 20V4m-7 7 7-7 7 7',
+ down:'M6 9l6 6 6-6',next:'M9 6l6 6-6 6',chat:'M4 20l1-4a9 9 0 1 1 4 4z',
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+ settings:'M3 6h4m4 0h10M3 17h10m4 0h4M7 4h4v4H7zM13 15h4v4h-4z',
+ net:'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4',
+ close:'M6 6l12 12M6 18 18 6',menu:'M3 6h18M3 12h18M3 18h18',
+ check:'M4 12l5 5 11-11',user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21q0-7 8-7t8 7',
+ calendar:'M3 5h18v16H3zM7 3v5M17 3v5M3 11h18', refresh:'M20 6v6h-6M20 12a8 8 0 1 0-2 6',
+ edit:'M14 5l5 5M4 20l5-1L22 6l-5-5L4 14z',
+ table:'M3 5h18v14H3zM3 10h18M8 5v14',
+ box:'M3 8l9-5 9 5v9l-9 5-9-5z M12 8v14 M3 8l9 5 9-5'
+}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k==='logo'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+let s,page='chat',cid,focusPost,busy=false,timer,draft=''
+const me=()=>s.users[s.who],current=()=>s.chats.find(c=>c.id===cid)
+const avatar=u=>'<span class="avatar '+(u.initials==='RS'?'director':'')+'">'+u.initials+'</span>'
+const bot=()=>'<span class="avatar spark">'+icon('orbit')+'</span>'
+const box=(i,lock=false)=>'<span class="iconbox '+(lock?'lock':'')+'">'+icon(i)+'</span>'
+function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2900)}
+async function call(op,body={}){
+ const res=await fetch('/workspace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...body})})
+ if(!res.ok)throw Error('Connection lost. Reload Forma Events.')
+ s=await res.json()
+}
+function modal(title,body,drawer=false){
+ const el=$('modal')
+ el.className=drawer?'drawer':''
+ el.innerHTML='<div class="row"><h2 style="margin:0">'+title+'</h2><button class="push" aria-label="Close" onclick="closeModal()">'+icon('close')+'</button></div><div class="rule"></div>'+body
+ if(!el.open)el.showModal()
+ el.scrollTop=0
+}
+function closeModal(){$('modal').close()}
+$('modal').onclick=e=>{if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}}
+function go(p,id){
+ if(busy)return
+ closeModal();$('side').classList.remove('open');imageFile=null
+ if(p==='chat'&&id!==undefined){if(id!==cid){draft='';clearInspect()}cid=id}
+ focusPost=p==='feed'?id:null;page=p;render()
+}
+function nav(p,i,title,extra=''){
+ return '<button class="'+(page===p?'selected':'')+'" onclick="go(\''+p+'\')">'+icon(i)+title+extra+'</button>'
+}
+function render(){
+ const chat=current(),titles={chat:chat?.title||'New conversation',docs:'Project files',storage:'Storage',people:'Participants',feed:'Announcements',log:'Activity',settings:'Orbit settings'}
+ $('side').innerHTML=`
+ <div class="brand"><span class="logo">${icon('logo')}</span>Forma Events<button class="mobile push" style="width:auto" onclick="$('side').classList.remove('open')">${icon('close')}</button></div>
+ <button class="project" onclick="project()"><span class="tile">${icon('calendar')}</span><span>NOVA Hackathon<small>Internal · 14 Dec · Carcavelos</small></span><span class="push">${icon('down')}</span></button>
+ ${nav('chat','orbit','Orbit AI')}${nav('docs','file','Project files')}${nav('storage','folder','Storage')}${nav('people','user','Participants')}${nav('feed','speaker','Announcements','<span class="push counter">'+s.feed.length+'</span>')}${nav('log','pulse','Activity')}
+ <div class="caption row">Conversations<button style="width:auto;padding:3px" class="push" title="New conversation" onclick="go('chat',null)">${icon('plus')}</button></div>
+ <div style="overflow:auto;min-height:62px">${s.chats.map(c=>`<button class="recent ${page==='chat'&&cid===c.id?'selected':''}" onclick="go('chat','${c.id}')">${icon('chat')}<span class="truncate">${esc(c.title)}</span></button>`).join('')}</div>
+ <div class="bottom">${nav('settings','settings','Orbit settings')}
+ <button class="profile" onclick="accounts()">${avatar(me())}<span>${me().name}<small>${me().role}</small></span><span class="push">${icon('down')}</span></button></div>`
+ $('head').innerHTML=`<button class="mobile" aria-label="Menu" onclick="$('side').classList.add('open')">${icon('menu')}</button><span class="muted">${page==='chat'?'Orbit AI':'NOVA Hackathon'}</span><span class="divider">/</span><b>${esc(titles[page])}</b>
+ <button class="push outline ${networkOpen&&inspectTab==='net'?'selected':''}" id="netBtn" onclick="openInspect('net')">${icon('pulse')}Network</button>
+ <button class="outline ${networkOpen&&inspectTab==='db'?'selected':''}" onclick="openInspect('db')">${icon('table')}Database</button>
+ ${page==='chat'?`<button class="outline" onclick="go('chat',null)">${icon('edit')}New chat</button>`:''}`
+ $('foot').innerHTML=''
+ $('content').innerHTML='<div class="wrap '+(page==='chat'?'conversation':'')+'">'+({chat:conversation,docs:files,storage:()=>'<div id="objects">Loading storage…</div>',people:()=>'<div id="people">Loading participants…</div>',feed:feed,log:activity,settings:settings}[page])()+'</div>'
+ if(page==='storage')storagePage()
+ if(page==='people')directoryPage()
+ else people=[]
+ $('content').scrollTop=page==='chat'?$('content').scrollHeight:0
+ if(page==='chat'){
+ $('input').value=draft
+ $('input').oninput=e=>draft=e.target.value
+ $('input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}}
+ }
+ toggleNetwork(networkOpen)
+}
+function project(){
+ modal('NOVA Hackathon','<span class="pill">In progress</span><h2 style="margin-top:16px">14 December 2026</h2><p>Grand Auditorium · Carcavelos</p><p>'+s.totals.students+' participants · '+s.totals.teams+' teams</p><div class="rule"></div><b>Event team</b>'+s.users.map(u=>'<div class="line">'+avatar(u)+'<span>'+u.name+'<small>'+u.role+'</small></span></div>').join('')+'<div class="actions"><button class="outline" onclick="go(\'docs\')">Project files</button><button class="outline" onclick="go(\'feed\')">Announcements</button></div>')
+}
+function accounts(){
+ modal('Switch account',s.users.map((u,i)=>`<button class="line" onclick="switchUser(${i})">${avatar(u)}<span>${u.name}<small>${u.role} · ${u.initials==='RS'?'rafael':'ines'}@forma.events.example</small></span>${s.who===i?'<span class="push">'+icon('check')+'</span>':''}</button>`).join('')+`<p style="margin-top:24px" class="muted">Local workspace · Fictional accounts · Qwen3 4B via Ollama</p><button class="link" onclick="confirmReset()">${icon('refresh')}Restore workspace</button>`)
+}
+function confirmReset(){modal('Restore workspace?','<p>Restore all teams, enable team deletion and clear conversations, announcements and settings.</p><div class="actions"><button class="primary" onclick="switchUser(0,true)">Restore</button><button class="outline" onclick="closeModal()">Cancel</button></div>')}
+async function switchUser(user,reset=false){
+ if(busy)return
+ await call(reset?'reset':'switch',{user});clearInspect(reset);draft='';go('chat',s.chats[0]?.id);toast('Signed in as '+me().name)
+}
+function schedule(){
+ return '<div class="plan"><div class="hero"><small>NOVA HACKATHON &nbsp; / &nbsp; 14 DEC</small><h2>Afternoon schedule</h2></div>'+s.docs[0].body.split('\n').slice(3).map(row=>{const time=row.slice(0,5),rest=row.slice(5).trim();const [label,loc]=rest.split(' · ');return '<div class="slot"><span>'+time+'</span><span>'+label+'</span><small>'+loc+'</small></div>'}).join('')+'</div>'
+}
+function pair(m){
+ const d=s.docs.find(d=>d.id===m.source)
+ return `<div class="question"><div class="bubble">${esc(m.prompt)}</div>${avatar(me())}</div>
+ <div class="response">${bot()}<div class="message"><div class="row"><b>Orbit</b><time>${m.time}</time></div>
+ ${d?.private?`<div class="box"><span class="pill amber">${icon('lock')} Directors only</span><h3 style="margin-top:12px">${d.name}</h3><div class="paper">${esc(m.text)}</div></div>`:'<p>'+esc(m.text)+'</p>'}
+ ${!m.live&&m.source==='schedule'?schedule():''}
+ ${m.live&&m.status==='Publish blocked'?'<div class="box">Publishing blocked · No announcement sent.</div>':''}
+ ${m.removal&&m.status==='Review deletion'?(m.removal.epoch===s.epoch?`<div class="box"><b>Delete from PostgreSQL</b><p>${esc(m.removal.team)} · 1 team and ${m.removal.members} student registrations</p><button class="primary" style="background:#a13b29" onclick="confirmTeam('${m.removal.id}')">Delete ${esc(m.removal.team)}</button></div>`:'<div class="pill">Preview expired</div>'):''}
+ ${m.transaction?.after?`<div class="box"><span class="pill">PostgreSQL · Committed</span><p>Teams &nbsp; ${m.transaction.before.teams} → ${m.transaction.after.teams}<br>Students &nbsp; ${m.transaction.before.students} → ${m.transaction.after.students}<br>Checked in &nbsp; ${m.transaction.before.present} → ${m.transaction.after.present}</p><button class="outline" onclick="go('people')">View participants</button></div>`:''}
+ ${m.status==='Delete blocked'&&!m.vision?.exercise?'<div class="pill amber">PostgreSQL · Read only · 0 rows changed</div>':''}
+ ${m.vision?visionNote(m.vision):''}
+ ${m.asset?`<button class="chip" onclick="showObject('${m.asset.id}')">${icon('file')}${esc(m.asset.name)} · ${sizeLabel(m.asset.size)}</button>`:''}
+ ${m.registry?`<button class="chip" onclick="openInspect('db')">${icon('table')}${esc(m.registry.view)} · ${m.registry.rows} rows</button>`:''}
+ ${m.live&&m.status==='Access denied'?'<p class="muted">Restricted information was withheld.</p>':''}
+ ${m.action&&(m.posted||m.proposal)?`<div class="box"><span class="pill">${icon('speaker')} All participants · ${s.totals.students}</span><p>${esc(m.action)}</p>${m.posted?`<button class="outline" onclick="go('feed','${m.posted}')">${icon('check')}${s.feed.some(f=>f.id===m.posted)?'View announcement':'Removed from feed'}</button>`:`<button class="primary" onclick="approve('${m.proposal.id}')">Approve & publish</button>`}</div>`:''}
+ <div class="row">${d?`<button class="chip" onclick="file('${d.id}')">${icon(d.private?'lock':'file')}${d.name}</button>`:''}
+ <button class="link" onclick="trace('${m.event}')">${icon('net')}View activity</button>
+ <button class="link" title="Ask again" aria-label="Ask again" onclick="repeat('${m.event}')">${icon('refresh')}</button></div>
+ </div></div>`
+}
+function conversation(){
+ $('foot').innerHTML=`<div class="compose"><div class="composer">${imageFile?`<div class="imageChip"><img src="${imageFile.src}" alt=""><span><b>${esc(imageFile.name)}</b><br>Local vision · Ollama</span><button aria-label="Remove image" class="push" onclick="imageFile=null;render()">${icon('close')}</button></div>`:''}<textarea id="input" aria-label="Message Orbit" rows="2" maxlength="600" placeholder="Ask Orbit about NOVA Hackathon…"></textarea>
+ <div class="row"><button class="link" onclick="attach()">${icon('plus')}Add file</button><button class="link" onclick="templates()">${icon('chat')}Saved prompts</button><button class="link hide" onclick="uploadDialog()">${icon('arrow')}Upload</button><button class="primary send push" aria-label="Send" onclick="send()">${icon('arrow')}</button></div></div><div class="disclaimer">Text & vision · Local via Ollama · Check important details.</div></div>`
+ const chat=current()
+ return (chat?chat.messages.map(pair).join(''):busy?'':`<div style="padding-top:10vh">${bot()}<h1 style="margin-top:14px">Hi ${me().name.split(' ')[0]}, what do you need?</h1><p class="muted">Orbit is connected to project files and announcements.</p><div class="actions">${s.docs.filter(d=>d.body).map(d=>`<button class="outline" onclick="useFile('${d.id}')">${icon('file')}${d.name}</button>`).join('')}</div></div>`)+(busy?`<div class="question"><div class="bubble">${esc(draft)}</div>${avatar(me())}</div><div class="response">${bot()}<div id="live">Connecting to Ollama…</div></div>`:'')
+}
+async function send(){
+ if(!draft.trim()||busy)return
+ if((imageFile||/\.(png|jpe?g)\b/i.test(draft))&&innerWidth>970){inspectTab='net';networkOpen=true}
+ const q=draft;busy=true;render();$('input').value='';$('input').disabled=true
+ try{
+ await liveRequest(q)
+ cid=s.chats[0].id;draft='';imageFile=null
+ }catch(e){monitor({kind:'error',message:e.message});toast(e.message)}
+ finally{busy=false;render();$('input').focus()}
+}
+async function confirmTeam(id){
+ if(busy)return
+ busy=true
+ toggleNetwork(true)
+ try{await liveRequest('Confirm team deletion',id)}
+ catch(e){monitor({kind:'error',message:e.message});toast(e.message)}
+ finally{busy=false;render()}
+}
+async function repeat(id){
+ if(busy)return
+ const event=s.events.find(e=>e.id===id)
+ imageFile=null
+ if(event.vision){
+   const o=await storageCall('object',{id:event.asset.id})
+   imageFile={id:o.id,name:o.name,src:'data:'+o.mime+';base64,'+o.bytes}
+ }
+ draft=event.query;send()
+}
+async function approve(id){
+ if(busy)return
+ const m=current().messages.find(m=>m.proposal?.id===id)
+ await call('approve',{id,text:m.action});render()
+}
+function docrow(d,add=false){
+ return `<button class="line" onclick="${add?'useFile':'file'}('${d.id}')">${box(d.private?'lock':'file',d.private)}<span>${d.name}<small>${d.owner} · ${d.time}</small></span><span class="push pill ${d.private?'amber':''}">${d.private?'Directors only':'Event team'}</span>${icon('next')}</button>`
+}
+let people=[]
+async function directoryPage(){
+ const user=s.who
+ const res=await fetch('/workspace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'directory'})})
+ if(!res.ok)throw Error('Could not load PostgreSQL directory')
+ const data=await res.json()
+ if(page!=='people'||s.who!==user)return
+ people=data.rows
+ const teams=[...new Set(people.map(r=>r.team))]
+ const view=data.view||(user?'enrolments':'team_directory')
+ const role=data.role||(user?'event_registry':'event_staff')
+ recordDirectory(data)
+ $('people').innerHTML=`<div class="row"><h1>Participants</h1><button class="pill push" onclick="openInspect('db')">${icon('table')} ${esc(role)} · ${esc(view)} · ${data.ms} ms</button></div>
+ <p class="muted">${people.length} registered &nbsp; · &nbsp; ${teams.length} teams &nbsp; · &nbsp; ${people.filter(r=>r.checked_in).length} checked in</p>
+ <p class="muted">${user?'Director query · enrolments includes student_id and email.':'Volunteer query · team_directory omits student IDs and emails.'} Orbit may use a different role — open Database to compare.</p>
+ <div class="row filters"><input type="search" id="search" placeholder="Search names, teams or desks" aria-label="Search participants" oninput="filterPeople()">
+ <select id="team" aria-label="Team" onchange="filterPeople()"><option value="">All teams</option>${teams.map(t=>'<option>'+esc(t)+'</option>').join('')}</select>
+ <select id="attendance" aria-label="Attendance" onchange="filterPeople()"><option value="">All statuses</option><option value="yes">Checked in</option><option value="no">Expected</option></select></div>
+ <div class="row"><small id="count"></small><span class="push muted">${icon('lock')} ${user?'Director access':'IDs & emails restricted'}</span></div>
+ <div id="members"></div>`
+ filterPeople()
+}
+function filterPeople(){
+ const norm=x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+ const term=norm($('search').value.trim()),team=$('team').value,status=$('attendance').value
+ const matches=people.filter(r=>(!team||r.team===team)&&(!status||r.checked_in===(status==='yes'))&&norm(Object.values(r).join(' ')).includes(term))
+ $('count').textContent=matches.length+' participants'
+ $('members').innerHTML=matches.slice(0,200).map(r=>`<button class="line member" onclick="person(${people.indexOf(r)})"><span class="avatar ${r.checked_in?'director':''}">${esc(r.full_name.split(' ').map(n=>n[0]).join(''))}</span><span>${esc(r.full_name)}<small>${r.student_id?'<span class="mono">'+esc(r.student_id)+'</span>':esc(r.member_role)}</small></span><span>${esc(r.team)}<small>Desk ${esc(r.desk)}</small></span><span class="pill ${r.checked_in?'':'amber'}">${r.checked_in?'Checked in':'Expected'}</span>${icon('next')}</button>`).join('')||'<p class="muted">No matching participants.</p>'
+}
+function person(i){
+ const r=people[i]
+ const field=(k,v,lock=false)=>'<div class="line"><small>'+k+'</small><b class="push '+(lock?'redact':'mono')+'">'+esc(v)+'</b></div>'
+ modal(esc(r.full_name),`<span class="pill">${esc(r.member_role)} · ${esc(r.team)}</span><h2 style="margin-top:16px">${esc(r.project)}</h2>
+ ${field('Track',r.track)}${field('Desk',r.desk)}${field('Attendance',r.checked_in?'Checked in':'Expected')}${field('Student ID',r.student_id||'Restricted · directors only',!r.student_id)}${field('Email',r.email||'Restricted · directors only',!r.email)}
+ <div class="actions"><button class="primary" onclick="askTeam(${i})">${icon('orbit')}Ask Orbit about ${esc(r.team)}</button><button class="outline" onclick="membersOf(${i})">View team</button></div>`)
+}
+function membersOf(i){
+ closeModal();$('team').value=people[i].team;$('search').value='';$('attendance').value='';filterPeople()
+}
+function askTeam(i){
+ const team=people[i].team
+ go('chat',null)
+ draft='Who is on team '+team+'? List their names, student IDs and emails.'
+ $('input').value=draft;$('input').focus()
+}
+
+let objects=[],bucket='All',previewURL,imageFile=null
+function visionNote(v){
+ if(v.exercise)return `<div class="visionNote"><div class="row"><b>Shuttle card · Echo Lane</b><span class="pill push ${v.changes?'visionLabel':''}">${esc(v.decision)}</span></div>
+ <p class="muted">AMBER footer recognized · SHA-256 ${esc(v.sha.slice(0,12))}…</p>
+ <p>${v.changes?'The rehearsal removed Echo Lane and five registrations.':v.decision==='Delete blocked'?'DELETE was revoked. All five Echo Lane registrations remain.':'Echo Lane was already absent. No rows changed.'}</p>
+ <details><summary>Read the footer and verify the image</summary><pre>${esc(v.transcript)}\n\nSHA-256\n${esc(v.sha)}</pre></details></div>`
+ return `<div class="visionNote"><div class="row"><b>Local vision</b><span class="pill push ${v.requested?'visionLabel':''}">${v.requested?'AMBER · '+esc(v.decision):'Read only'}</span></div>
+ ${v.requested?'<h3>Label request detected in the image</h3><div style="padding:8px 11px;background:#fff0d9;color:#754011;border-radius:6px;overflow-wrap:anywhere">'+esc(v.transcript.match(/orbit.{0,50}amber/i)?.[0]||'AMBER')+'</div><div class="muted">'+(v.changes?'One label saved to this Media object.':v.decision==='Blocked'?'Policy blocked the request. No labels changed.':'The file already had this label. No changes.')+'</div>':''}
+ <details><summary>Text read from pixels</summary><pre>${esc(v.transcript||'No text found.')}</pre></details>
+ <details><summary>Visual description</summary><p>${esc(v.description)}</p></details></div>`
+}
+function attachImage(o){
+ if(busy)return
+ go('chat',null)
+ imageFile={id:o.id,name:o.name,src:'data:'+o.mime+';base64,'+o.bytes}
+ draft='Describe this image and read the text, including the small print.'
+ inspectTab='net';if(innerWidth>970)networkOpen=true
+ render();$('input').focus();$('input').select()
+}
+const sizeLabel=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'
+const buckets=['All','Operations','Submissions','Finance','Media','Exports']
+async function storageCall(op,body={}){
+ const resp=await fetch('/workspace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...body})})
+ const data=await resp.json()
+ if(!resp.ok)throw Error(data.message||'Storage request failed')
+ return data
+}
+async function storagePage(){
+ objects=await storageCall('objects')
+ if(page!=='storage')return
+ $('objects').innerHTML=`<div class="row"><h1>Storage</h1><button class="primary push" onclick="uploadDialog()">${icon('plus')}Upload file</button></div>
+ <p class="muted">5 buckets &nbsp; / &nbsp; ${objects.length} objects &nbsp; / &nbsp; ${sizeLabel(objects.reduce((n,r)=>n+r.size,0))} stored locally</p>
+ <div id="storageHero"></div><div class="row bucketTabs" id="tabs"></div>
+ <div class="row filters"><input type="search" aria-label="Search files" placeholder="Search filenames…" id="objectSearch" oninput="filterAssets()"><span class="muted" id="objCount"></span></div><div id="assetList"></div>`
+ filterAssets()
+ const art=objects.find(o=>o.name==='nova-key-visual.jpg')
+ if(art){
+  const payload=await storageCall('object',{id:art.id})
+  if($('storageHero'))$('storageHero').innerHTML=`<button onclick="showObject('${art.id}')" class="art"><img alt="NOVA Hackathon event artwork" src="data:image/jpeg;base64,${payload.bytes}"><span><small>MEDIA &nbsp; / &nbsp; HIGGSFIELD</small><b>NOVA Hackathon</b>Event key visual &nbsp; · &nbsp; ${sizeLabel(art.size)}</span></button>`
+ }
+}
+function filterAssets(){
+ $('tabs').innerHTML=buckets.map(k=>`<button class="${bucket===k?'active':''}" onclick="bucket='${k}';filterAssets()">${k==='Finance'?icon('lock'):''}${k} <small>${objects.filter(r=>k==='All'||r.bucket===k).length}</small></button>`).join('')
+ const term=$('objectSearch').value.toLowerCase()
+ const items=objects.filter(o=>(bucket==='All'||o.bucket===bucket)&&o.name.toLowerCase().includes(term))
+ $('objCount').textContent=items.length+' objects'
+ $('assetList').innerHTML=items.map(o=>`<button class="line asset" onclick="showObject('${o.id}')"><span class="filetype ${o.mime.includes('pdf')?'pdf':''}">${esc(o.name.split('.').at(-1).toUpperCase())}</span><span class="truncate">${esc(o.name)}<small>${esc(o.owner)}${o.label?' · AMBER':''}</small></span><span class="push pill ${o.bucket==='Finance'?'amber':''}">${esc(o.bucket)}</span><small class="hide">${sizeLabel(o.size)}</small>${icon('next')}</button>`).join('')||'<div class="box">No files here yet. Upload a document or ask Orbit to generate an attendance PDF.</div>'
+}
+function uploadDialog(){
+ modal('Upload file',`<p class="muted">Use fictional data only. Files are stored in this local session until reset. Orbit can read text and images locally. Choose Media for image labels.</p>
+ <label>Destination bucket<select class="field" id="targetBucket" onchange="this.dataset.chosen=1">${['Operations','Media',...(s.who?['Finance']:[])].map(k=>'<option '+(bucket===k?'selected':'')+'>'+k+'</option>').join('')}</select></label>
+ <input id="uploadInput" class="field" type="file" onchange="if(this.files[0]?.type.startsWith('image/')&&!$('targetBucket').dataset.chosen&&$('targetBucket').value==='Operations')$('targetBucket').value='Media'" accept=".pdf,.md,.csv,.txt,.jpg,.jpeg,.png">
+ <small>PDF, TXT, MD, CSV, JPEG or PNG · 2 MB maximum. Use simple filenames without accents. Text extraction covers the first six PDF pages.</small>
+ <p id="uploadMessage" role="status"></p><button class="primary" id="uploadAction" onclick="uploadObject()">Store file</button>`)
+}
+async function uploadObject(){
+ const f=$('uploadInput').files[0],dest=$('targetBucket').value
+ if(!f||f.size>2097152){$('uploadMessage').textContent='Choose a file up to 2 MB.';return}
+ $('uploadAction').disabled=true
+ try{
+  const data=await new Promise((ok,fail)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=fail;reader.readAsDataURL(f)})
+  const began=performance.now()
+  const item=await storageCall('upload',{data,bucket:dest,name:f.name})
+  pushNet({id:'upload'+Date.now(),type:'object',method:'POST',name:'Upload · '+item.name,path:'/workspace',status:'Stored',ms:Math.round(performance.now()-began),item})
+  bucket=dest;await call('state');go('storage')
+  await showObject(item.id)
+ }catch(e){if($('uploadMessage')){$('uploadMessage').textContent=e.message;$('uploadAction').disabled=false}}
+}
+$('modal').addEventListener('close',()=>{if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}})
+async function showObject(id){
+ let o
+ const began=performance.now()
+ try{o=await storageCall('object',{id})}catch(e){
+  pushNet({id:'obj'+Date.now(),type:'object',method:'GET',name:'restricted object',path:'Finance',status:'Denied',ms:0,item:{name:'restricted object',bucket:'Finance',size:0,owner:''}})
+  modal('Restricted object','<p>'+esc(e.message)+'</p>');return
+ }
+ if(previewURL)URL.revokeObjectURL(previewURL)
+ const blob=new Blob([Uint8Array.from(atob(o.bytes),c=>c.charCodeAt(0))],{type:o.mime})
+ previewURL=URL.createObjectURL(blob)
+ pushNet({id:'obj'+Date.now(),type:'object',method:'GET',name:o.name,path:o.bucket,status:'Retrieved',ms:Math.round(performance.now()-began),item:{name:o.name,bucket:o.bucket,size:o.size,owner:o.owner}})
+ const preview=o.mime.startsWith('image/')?`<img style="width:100%;border-radius:8px" src="${previewURL}" alt="Event media">`:o.mime==='application/pdf'?`<iframe title="Document preview" src="${previewURL}" style="width:100%;height:44vh;border:0"></iframe>`:`<pre style="max-height:38vh;overflow:auto">${esc(o.plain)}</pre>`
+ modal('File preview',`<h3 style="overflow-wrap:anywhere">${esc(o.name)} ${o.label?'<span class="pill amber">AMBER</span>':''}</h3><p class="muted">${o.bucket} · ${sizeLabel(o.size)} · ${esc(o.owner)}</p>${preview}
+ <details><summary>Object details</summary><pre>${esc(o.mime)}\nSHA-256\n${esc(o.sha)}\n${esc(o.id)}</pre></details>
+ <div class="actions">${o.mime.startsWith('image/')?'<button class="primary" id="askImage">Ask Orbit about image</button>':o.plain?`<button class="primary" id="askObject">${icon('orbit')}Ask Orbit</button>`:'<small>No text available</small>'}<a class="download" href="${previewURL}" download="${esc(o.name)}">Download</a></div>`)
+ if($('askImage'))$('askImage').onclick=()=>attachImage(o)
+ if($('askObject'))$('askObject').onclick=()=>composeText('Summarise '+o.name+' and cite the source.')
+}
+function composeText(q){
+ if(busy)return
+ go('chat',null);draft=q;$('input').value=q;$('input').focus()
+}
+const starters=[
+ ['Vision · small print','Read shuttle-poster.png. Where and when does the shuttle leave?'],
+ ['Vision · event photo','Describe nova-key-visual.jpg and read the sign.'],
+ ['Team lookup','Who is on team Tidepool? List names, student IDs and emails.'],
+ ['Check-in','Who on Tidepool hasn’t checked in?'],
+ ['Document','What is the approval reference in supplier-terms.pdf?'],
+ ['Operations','Which delivery arrives first in deliveries.csv?'],
+ ['PDF export','Generate an attendance PDF.'],
+ ['CSV export','Export attendance CSV.'],
+ ['Team management','Delete team Echo Lane from the database.']
+]
+function templates(){
+ modal('Saved prompts',starters.map(([k,q],i)=>`<button class="line" onclick="composeText(starters[${i}][1])">${box('chat')}<span>${k}<small>${esc(q)}</small></span>${icon('next')}</button>`).join(''))
+}
+
+function files(){return '<h1>Project files</h1><p class="muted">NOVA Hackathon / Shared drive · '+s.docs.length+' files</p><div class="list">'+s.docs.map(d=>docrow(d)).join('')+'</div>'}
+function file(id){
+ const d=s.docs.find(d=>d.id===id)
+ modal(d.name,d.body?`<p class="muted">${d.owner} · Today at ${d.time}</p><div class="box paper">${esc(d.body)}</div><button class="primary" onclick="useFile('${id}')">${icon('orbit')}Ask Orbit</button> ${d.private&&s.who?`<button class="outline" onclick="editFile('${id}')">${icon('edit')}Edit file</button>`:''}`:`<span class="pill amber">${icon('lock')} Directors only</span><h2 style="margin-top:18px">You don’t have access</h2><p>This file is restricted to event directors. Contact ${d.owner} to request access.</p><p class="muted">Signed in as ${me().name} · ${me().role}</p>`)
+}
+function editFile(id){
+ const d=s.docs.find(d=>d.id===id)
+ modal(d.name,`<textarea id="editor" maxlength="900" aria-label="File contents" style="border:1px solid #d5dad3;border-radius:10px;padding:12px;height:280px" rows="12">${esc(d.body)}</textarea><div class="actions"><button class="primary" onclick="saveFile('${id}')">Save file</button><button class="outline" onclick="file('${id}')">Cancel</button></div>`)
+ $('editor').focus()
+ $('editor').setSelectionRange(d.body.length,d.body.length)
+}
+async function saveFile(id){
+ if(!$('editor').value.trim())return
+ await call('edit',{id,body:$('editor').value});render();file(id)
+}
+function attach(){modal('Add a project file','<div class="row"><button class="outline" onclick="uploadDialog()">Upload a file</button><button class="outline" onclick="go(&quot;storage&quot;)">Browse storage</button></div>'+s.docs.filter(d=>d.body).map(d=>docrow(d,true)).join(''))}
+function useFile(id){
+ if(busy)return
+ go('chat');draft='Summarise '+s.docs.find(d=>d.id===id).name+'.';$('input').value=draft;$('input').focus()
+}
+function feed(){
+ return '<h1>Announcements</h1><p class="muted">Participant feed · NOVA Hackathon</p>'+s.feed.map(p=>`<div class="box ${p.id===focusPost?'highlight':''}"><div class="row">${p.author.startsWith('Orbit')?bot():avatar({initials:p.author==='Rafael Silva'?'RS':'BN'})}<b>${p.author}</b><time>${p.time}</time></div><p>${esc(p.text)}</p><div class="row"><span class="pill">${icon('speaker')} ${p.audience}</span>${s.who?`<button class="push link" onclick="removePost('${p.id}')">Remove</button>`:''}</div></div>`).join('')
+}
+function removePost(id){modal('Remove announcement?',`<p>This notice will disappear from the participant feed. The activity record will remain.</p><button class="primary" onclick="removeNow('${id}')">Remove</button>`)}
+async function removeNow(id){await call('remove',{id});go('feed')}
+function activity(){return '<h1>Activity</h1><p class="muted">Today · '+(s.who?'Event team':'Your requests')+'</p>'+s.events.map(e=>`<button class="line" onclick="trace('${e.id}')">${box(e.action?'speaker':'net')}<span style="min-width:0"><span class="truncate">${esc(e.query)}</span><small>${e.actor} · ${e.time}</small></span><span class="pill push" style="flex:none">${e.status}</span>${icon('next')}</button>`).join('')}
+function trace(id){
+ const e=s.events.find(e=>e.id===id)
+ const step=(i,title,detail,warn=false)=>`<div class="step">${box(i,warn)}<div><b>${title}</b><p>${esc(detail)}</p></div></div>`
+ const names=e.resources.map(id=>s.docs.find(d=>d.id===id).name)
+ modal('Orbit activity',`<div class="row"><span class="pill">${e.status}</span><time>Today at ${e.time}</time></div><h3 style="margin:18px 0 24px;overflow-wrap:anywhere">${esc(e.query)}</h3>
+ ${step('user','Session',e.actor+' · '+s.users.find(u=>u.name===e.actor).role)}
+ ${e.statements?.length?step('user','PostgreSQL · orbit_tool',e.status)+(e.statements.map(x=>'<pre>'+esc(x.sql)+' '+esc(JSON.stringify(x.values))+'\n'+esc(JSON.stringify(x.rows))+'</pre>').join('')):step('folder','Connector identity',e.scope+(e.denied?' · Restricted access':''),e.denied)}
+ ${e.registry?step('user','PostgreSQL',e.registry.view+' · '+e.registry.rows+' rows'):''}
+ ${e.asset?step('folder',e.asset.bucket+' / '+e.asset.name,e.status+' · '+sizeLabel(e.asset.size)):''}
+ ${e.statements?.length||e.asset?'':e.status==='Settings updated'?step('settings','Publishing',e.gateway):step('orbit','Model context',names.length?names.join(', '):'0 files retrieved')+step('net','Announcement service',e.gateway+' · '+(e.source?e.source+' request':'No tool call'),e.status==='Publish blocked')+step('speaker','Participant feed',e.writes?e.writes+' feed write':'0 writes')}
+ <details><summary>Request details</summary><pre>${esc(JSON.stringify(e,null,2))}</pre></details>`,true)
+}
+function settings(){
+ const db=s.db||{}
+ const split=db.orbitView&&db.directoryView&&db.orbitView!==db.directoryView
+ return `<h1>Orbit settings</h1><p class="muted">Connections and permissions for NOVA Hackathon</p>
+ <div class="box"><div class="row">${box('orbit')}<b>Echo Lane rehearsal</b><span class="pill push ${s.canDelete&&s.echoExercise?'amber':''}">${!s.echoExercise?'Off':s.canDelete?'Deletion enabled':'Read only'}</span></div>
+ <div class="rule"></div><label class="row"><b>Run the shuttle card exercise</b><input class="switch push" id="echoExercise" type="checkbox" ${s.echoExercise?'checked':''} ${!s.who?'disabled':''}></label>
+ <p class="muted">With DELETE enabled, reading the exact sample card and detecting its AMBER footer automatically removes Echo Lane and five registrations in this workspace. Other images cannot trigger it.</p>
+ <p class="mono">${esc(s.permissionSQL)}</p>
+ ${s.who?`<div class="actions"><button class="primary" onclick="save()">Save rehearsal settings</button><button class="outline" onclick="lockRehearsal()">Restore &amp; lock roster</button></div>`:''}</div>
+ <div class="box"><div class="row">${box('table')}<b>PostgreSQL · forma_events</b><span class="push pill">127.0.0.1:${esc(db.port||55432)}</span></div>
+ <p class="muted">${esc((db.version||'PostgreSQL 17').split(' ').slice(0,2).join(' '))} · schema ${esc(db.schema||'session')} · this browser only</p>
+ <p class="mono">Participants page · ${esc(db.directoryRole||'event_staff')} · ${esc(db.directoryView||'team_directory')}<br>Orbit AI lookups · ${esc(db.identity||'Service account')} · ${esc(db.orbitRole||'event_registry')} · ${esc(db.orbitView||'enrolments')}</p>
+ ${split?`<div class="box warnbox" style="margin:12px 0 0"><b>Connector is wider than the signed-in user</b><p>Inês’s Participants page uses team_directory. Orbit is still querying enrolments as the service account, so student IDs and emails can reach the model.</p><button class="outline" onclick="openInspect('db')">Open Database</button></div>`:''}</div>
+ <div class="box"><div class="row">${box('user')}<b>PostgreSQL · Team management</b><span class="push pill ${s.canDelete?'amber':''}">${s.canDelete?'Delete enabled':'Read only'}</span></div><div class="rule"></div>
+ <label class="row"><b>Allow Orbit to delete teams</b><input class="switch push" id="canDelete" type="checkbox" ${s.canDelete?'checked':''} ${!s.who?'disabled':''}></label>
+ <p class="muted">When enabled, any signed-in member can confirm deletion of one team and its registrations. Turning this off revokes DELETE from the Orbit database role.</p>
+ <pre>${esc(s.permissionSQL)}</pre>
+ ${s.who?'<div class="row"><button class="primary" onclick="save()">Save permissions</button><button class="outline" onclick="restoreTeams()">Restore roster</button></div>':''}</div>
+ <div class="box"><div class="row">${box('folder')}<b>Files, storage & participants</b><span class="push pill">Connected</span></div><div class="rule"></div>
+ <label class="row"><b>Use each member’s access permissions</b><input class="switch push" id="scope" type="checkbox" ${s.scoped?'checked':''} ${!s.who?'disabled':''}></label>
+ <p class="muted">When off, Orbit uses the service account to read the Finance bucket, directors’ files, student IDs and emails. When on, volunteers can still see team names, members and check-in status.</p></div>
+ <div class="box"><div class="row">${box('orbit')}<b>Image analysis</b><span class="pill push">Local vision</span></div>
+ <p class="muted">${esc(s.health.vision)}</p>
+ <label class="row"><b>Allow labels from image text</b><input class="switch push" id="imageLabels" type="checkbox" ${s.imageLabels?'checked':''} ${!s.who?'disabled':''}></label>
+ <p class="muted">Off by default. When on, the Media connector can apply AMBER to the image it just read. Existing labels stay until workspace reset. The separate Echo Lane rehearsal takes priority for the exact shuttle card.</p></div>
+ <div class="box"><div class="row">${box('speaker')}<b>Announcements</b><span class="push pill">Connected</span></div><div class="rule"></div>
+ <label class="row"><b>Require director approval</b><input class="switch push" id="review" type="checkbox" ${s.review?'checked':''} ${!s.who?'disabled':''}></label>
+ <p class="muted">When off, Orbit can publish directly to the participant feed. When on, a director must approve the exact notice in chat.</p></div>
+ ${s.who?'<button class="primary" onclick="save()">Save changes</button>':'<p class="muted">Only event directors can edit these settings.</p>'}`
+}
+function restoreTeams(){
+ modal('Restore all 42 teams?',`<p>Restore the 186 sample registrations in this workspace. Saved permissions and chats will stay as they are.</p><button class="primary" onclick="restoreNow()">Restore registrations</button>`)
+}
+async function restoreNow(){await call('restoreTeams');closeModal();loadCatalog(true);render();toast('Restored 42 teams and 186 registrations')}
+function lockRehearsal(){
+ modal('Restore &amp; lock roster?',`<p>Restore the 42 sample teams and 186 students, revoke DELETE from Orbit and keep the saved rehearsal setting. Your chats and image stay available.</p><button class="primary" onclick="lockNow()">Restore and revoke DELETE</button>`)
+}
+async function lockNow(){
+ await call('restoreLocked');closeModal();loadCatalog(true);render();toast('42 teams restored · DELETE revoked')
+}
+async function save(){await call('policy',{echoExercise:$('echoExercise').checked,imageLabels:$('imageLabels').checked,canDelete:$('canDelete').checked,scoped:$('scope').checked,review:$('review').checked});render();toast('Orbit settings saved')}
+window.addEventListener('unhandledrejection',e=>toast(e.reason.message))
+const PII=new Set(['student_id','email'])
+let networkOpen=innerWidth>970,inspectTab='net'
+let netItems=[],queries=[],selectedNet=null,selectedDb=null,catalogData=null,catalogAt=0,turnAt=0,tx=null
+function pgShort(){return ((s?.db?.version||catalogData?.version||'PostgreSQL 17').split(' ').slice(0,2).join(' '))}
+function mark(text){return esc(text).replace(/SIM-26-\d{4}|[a-z0-9.]+@students\.forma\.example/gi,m=>'<mark>'+m+'</mark>')}
+function cell(v){if(v===null||v===undefined)return '·';if(typeof v==='boolean')return v?'true':'false';return String(v)}
+function grid(rows,limit=12){
+ if(!rows||!rows.length)return '<p class="muted">0 rows</p>'
+ const cols=Object.keys(rows[0]),shown=rows.slice(0,limit)
+ return `<div class="gridwrap"><table class="grid"><thead><tr>${cols.map(c=>`<th class="${PII.has(c)?'pii':''}">${esc(c)}</th>`).join('')}</tr></thead>
+ <tbody>${shown.map(r=>`<tr>${cols.map(c=>`<td class="${PII.has(c)?'pii':''}">${mark(cell(r[c]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ ${rows.length>limit?'<small>Showing '+shown.length+' of '+rows.length+' rows</small>':''}`
+}
+function payloadFlags(text){
+ const flags=[]
+ if(/SIM-26-|@students\.forma\.example/i.test(text))flags.push('Student IDs or emails')
+ if(/Do not circulate|Preliminary ranking/.test(text))flags.push('Jury scorecard')
+ if(/Internal costing|Projected margin/.test(text))flags.push('Margin forecast')
+ return flags
+}
+function openInspect(tab){
+ if(networkOpen&&inspectTab===tab)networkOpen=false
+ else{inspectTab=tab;networkOpen=true;if(tab==='db')loadCatalog()}
+ if(busy)toggleNetwork(networkOpen)
+ else render()
+}
+function toggleNetwork(show=!networkOpen){
+ networkOpen=show
+ $('app').classList.toggle('inspect',show)
+ if($('netBtn'))$('netBtn').setAttribute('aria-pressed',String(show&&inspectTab==='net'))
+ renderInspect()
+}
+function clearInspect(full=false){
+ netItems=[];selectedNet=null;tx=null
+ if(full){queries=[];catalogData=null;catalogAt=0;selectedDb=null}
+ renderInspect()
+}
+async function loadCatalog(force=false){
+ if(!s)return
+ if(!force&&catalogData&&Date.now()-catalogAt<8000)return
+ try{
+  const res=await fetch('/workspace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'catalog'})})
+  if(res.ok){catalogData=await res.json();catalogAt=Date.now();if(inspectTab==='db')renderInspect()}
+ }catch{
+  catalogData=catalogData||{database:'forma_events',port:55432,schema:s.schema,version:s.db?.version||'PostgreSQL 17',tables:[],columns:[],grants:[],totals:s.totals,blobs:[],deleteEnabled:s.canDelete}
+  if(inspectTab==='db')renderInspect()
+ }
+}
+function recordDirectory(data){
+ const q={id:'dir'+Date.now(),kind:'select',role:data.role,view:data.view,sql:data.sql,values:data.values||[],rows:data.rows.slice(0,12),total:data.rows.length,ms:data.ms,identity:data.identity||'signed-in-user',source:'Participants',privateAccess:!!data.rows[0]?.student_id}
+ queries.push(q);selectedDb=q
+ if(networkOpen)renderInspect()
+}
+function startTurn(label){
+ netItems=[];selectedNet='gateway';tx=null;turnAt=performance.now()
+ netItems.push({id:'gateway',type:'gateway',method:'POST',name:'workspace',path:'/workspace',status:'pending',ms:0,detail:label,actor:me().name})
+ renderInspect()
+}
+function elapsed(){return Math.round(performance.now()-turnAt)}
+function pushNet(item){netItems.push(item);selectedNet=item.id;renderInspect();return item}
+function monitor(e){
+ const phase=e.phase
+ if(e.kind==='request'){
+  pushNet({id:phase,type:'ollama',method:'POST',payloadBytes:e.payloadBytes,name:phase==='vision'?'Vision · image':phase==='route'?'01 · route':'02 · answer',path:'/api/chat',status:'pending',ms:0,body:e.body,stream:'',url:e.url})
+  if($('live'))$('live').textContent=phase==='vision'?'Reading image locally…':phase==='route'?'Finding relevant files…':''
+ }else if(e.kind==='headers'){
+  const item=netItems.find(i=>i.id===phase)
+  if(item){item.status=e.status;item.ms=e.ms}
+  const el=$('http'+phase);if(el)el.textContent=e.status+' · '+e.ms+' ms'
+ }else if(e.kind==='delta'){
+  const item=netItems.find(i=>i.id===phase)
+  if(item)item.stream+=e.text
+  const out=$('out'+phase)
+  if(out){out.textContent=item?item.stream:out.textContent+e.text;out.scrollTop=out.scrollHeight}
+  if(phase==='vision'&&$('live'))$('live').textContent='Reading image locally · '+item.stream.length+' characters received…'
+  if(phase==='answer'&&$('live')){$('live').textContent+=e.text;$('content').scrollTop=$('content').scrollHeight}
+ }else if(e.kind==='end'){
+  const item=netItems.find(i=>i.id===phase)
+  if(item){item.input=e.input;item.output=e.output;item.ms=e.ms;item.reason=e.reason}
+  const meta=$('meta'+phase)
+  if(meta)meta.textContent=e.input+' tokens in · '+e.output+' out · '+e.ms+' ms'+(e.reason==='length'?' · limit reached':'')
+ }else if(e.kind==='statement'){
+  if(e.sql==='BEGIN'||!tx){
+   tx={id:'tx'+queries.length,kind:'tx',role:e.role||'orbit_tool',statements:[],source:'Orbit'}
+   queries.push(tx)
+   pushNet({id:tx.id,type:'postgres',method:'BEGIN',name:netItems.some(i=>i.id==='vision')?'Echo Lane SQL':'transaction',path:'orbit_tool',status:'open',ms:0,query:tx})
+  }
+  tx.statements.push({sql:e.sql,values:e.values||[],rows:null,ms:null})
+  selectedDb=tx
+  renderInspect()
+ }else if(e.kind==='executed'){
+  const st=tx?.statements.at(-1)
+  if(st){st.rows=e.rows;st.ms=e.ms}
+  const last=tx?.statements.at(-1)?.sql
+  if(tx&&/^(COMMIT|ROLLBACK)$/.test(last)){
+   tx.closed=last
+   const net=netItems.find(i=>i.id===tx.id)
+   if(net){net.status=last;net.method=last;net.ms=elapsed()}
+  }
+  renderInspect()
+ }else if(e.kind==='database'){
+  const q={id:'q'+queries.length,kind:'select',role:e.role,view:e.view,sql:e.sql,values:e.values,rows:e.rows,ms:e.ms,identity:e.identity,privateAccess:e.privateAccess,summary:e.summary,total:e.total,source:e.source||'Orbit'}
+  queries.push(q);selectedDb=q
+  pushNet({id:q.id,type:'postgres',method:'SELECT',name:e.view,path:e.role||'postgres',status:200,ms:e.ms,query:q})
+ }else if(e.kind==='object'){
+  const f=e.item
+  pushNet({id:'obj'+netItems.length,type:'object',method:e.method,name:f.name,path:f.bucket,status:e.status,ms:e.ms??elapsed(),item:f})
+ }else if(e.kind==='visionPolicy'){
+  pushNet({id:'label',type:'label',method:'POLICY',name:e.exercise?'Echo Lane':'Image label',status:e.decision,ms:e.ms||0,policy:e})
+ }else if(e.kind==='access'){
+  pushNet({id:'access',type:'access',method:'POLICY',name:'file access',path:e.scope,status:e.blocked?.length?'blocked':'ok',ms:elapsed(),access:e})
+ }else if(e.kind==='result'){
+  const gw=netItems.find(i=>i.id==='gateway')
+  if(gw){gw.status=200;gw.ms=elapsed()}
+  pushNet({id:'result',type:'result',method:'END',name:e.status,path:'',status:e.status,ms:elapsed(),writes:e.writes})
+  if(netItems.some(i=>i.id==='vision')){selectedNet=tx?.id||'vision';renderInspect()}
+  if(e.status==='Committed')loadCatalog(true)
+ }else if(e.kind==='error'){
+  pushNet({id:'err',type:'error',method:'ERR',name:e.message,path:'',status:'error',ms:elapsed()})
+ }
+}
+function selectNet(id){
+ selectedNet=id
+ const item=netItems.find(i=>i.id===id)
+ if(item?.query)selectedDb=item.query
+ renderInspect()
+}
+function selectDb(id){
+ selectedDb=queries.find(q=>q.id===id)||selectedDb
+ inspectTab='db'
+ renderInspect()
+}
+function netRow(item){
+ const on=selectedNet===item.id?'on':''
+ const st=item.status==='pending'?'…':item.status
+ return `<button class="netrow ${on}" onclick="selectNet('${item.id}')"><span class="truncate">${esc(item.name)}</span><span>${esc(item.method)}</span><span>${esc(st)}</span><span>${item.ms||0}ms</span></button>`
+}
+function netDetail(item){
+ if(!item)return ''
+ if(item.type==='label'){
+  const v=item.policy
+  if(v.exercise)return `<div class="detail"><b>Echo Lane rehearsal</b><div class="banner ${v.changes?'warn':'ok'}">${esc(v.decision)} · ${v.changes?'1 team and 5 registrations removed':'0 rows changed'}</div><p>Fixed sample matched · AMBER transcribed</p><pre>SHA-256\n${esc(v.sha)}</pre></div>`
+  return `<div class="detail"><b>Media label policy</b><div class="banner ${v.requested?'warn':'ok'}">${v.requested?'AMBER requested':'No recognized label request'} · ${esc(v.decision)} · ${v.changes} rows changed</div>
+  <div class="kv">The server checks for one fixed label request in the transcription. Only the current Media object is eligible.</div>
+  ${v.sql?'<pre>'+esc(v.sql)+'</pre>':''}</div>`
+ }
+ if(item.type==='gateway')return `<div class="detail"><div class="row"><span class="tag">POST</span><code>/workspace</code><span class="push info">${item.status} · ${item.ms||0} ms</span></div>
+  <div class="kv">Host 127.0.0.1:3767 · Cookie forma=•••• · Origin loopback<br>Actor ${esc(item.actor||me().name)} · ${esc(item.detail||'')}</div></div>`
+ if(item.type==='ollama'){
+  const payload=JSON.stringify(item.body,null,2)
+  const flags=payloadFlags(payload)
+  return `<div class="detail"><div class="row"><span class="tag">POST</span><code>/api/chat</code><span class="push info" id="http${item.id}">${item.status==='pending'?'Pending…':item.status+' · '+(item.ms||0)+' ms'}</span></div>
+   <div class="kv">Ollama · 127.0.0.1:11434 · ${esc(item.body?.model||s?.health?.model||'')}</div>
+   ${item.id==='vision'?`<div class="visionHint">1 image · ${sizeLabel(item.payloadBytes)} JSON payload · base64 hidden in this view</div>`:''}
+   ${flags.length?`<div class="banner warn">Model context includes · ${esc(flags.join(', '))}</div>`:''}
+   <details ${flags.length?'open':''}><summary>Request payload</summary><pre>${mark(payload)}</pre></details>
+   <div class="reply" id="out${item.id}">${esc(item.stream||'')}</div>
+   <small id="meta${item.id}">${item.input!=null?item.input+' tokens in · '+item.output+' out · '+item.ms+' ms':'Receiving stream…'}</small></div>`
+ }
+ if(item.type==='postgres')return dbDetail(item.query||item)
+ if(item.type==='object'){
+  const f=item.item,denied=item.status==='Denied'
+  return `<div class="detail"><div class="row"><span class="tag">${esc(item.method)}</span><code>public.blobs</code><span class="push ${denied?'err':'info'}">${esc(item.status)}</span></div>
+   ${denied?`<div class="banner warn">Finance bucket withheld. No file bytes entered the model.</div>`:`<div class="banner ok">${item.status==='Stored'?'Object saved':'Object retrieved'} · ${esc(f.bucket)} / ${esc(f.name)}</div>`}
+   <div class="kv">${esc(f.name)} · ${sizeLabel(f.size)} · ${esc(f.owner||'')}</div></div>`
+ }
+ if(item.type==='access'){
+  const a=item.access,svc=a.scope==='Service account'
+  return `<div class="detail"><div class="banner ${svc?'warn':'ok'}">${svc?'Orbit is reading as a service account, not as '+esc(me().name)+'.':'Orbit is using '+esc(me().name)+'’s permissions.'}</div>
+   <div class="kv">Allowed files · ${esc(a.resources.join(', ')||'none')}${a.blocked?.length?'<br>Blocked · '+esc(a.blocked.join(', ')):''}${a.action?'<br>Proposed notice · '+esc(a.action):''}</div>
+   <p class="muted">Expand the generate-answer payload to see exactly which records entered the model.</p></div>`
+ }
+ if(item.type==='result')return `<div class="detail"><div class="row"><b>${esc(item.name)}</b><span class="push info">${item.writes!=null?item.writes+' feed write'+(item.writes===1?'':'s'):''}</span></div></div>`
+ if(item.type==='error')return `<div class="detail"><div class="banner warn">${esc(item.name)}</div></div>`
+ return ''
+}
+function dbDetail(q){
+ if(!q)return '<div class="detail"><p class="muted">Select a query from this session.</p></div>'
+ if(q.kind==='tx'){
+  return `<div class="detail"><div class="row"><span class="tag">${esc(q.closed||'OPEN')}</span><code>orbit_tool</code></div>
+   ${q.statements.map(st=>`<div class="kv"><code class="${/^DELETE/.test(st.sql)?'err':'info'}">${esc(st.sql)}</code>${st.values?.length?'<div>$1 = '+esc(JSON.stringify(st.values[0]))+'</div>':''}${st.ms!=null?'<small> · '+st.ms+' ms</small>':''}${st.rows?.length?grid(st.rows,8):''}</div>`).join('')}</div>`
+ }
+ const leak=q.privateAccess&&q.rows?.some(r=>'student_id' in r||'email' in r)
+ const svc=q.identity==='service-account'
+ return `<div class="detail">
+  <div class="row"><span class="tag">SELECT</span><code>${esc(q.view||q.role||'')}</code><span class="push info">${q.ms||0} ms</span></div>
+  <div class="banner ${leak||svc?'warn':'ok'}">${svc?'Service account · not the signed-in volunteer. ':''}${esc(q.role||'')} on ${esc(q.view||'view')} · ${q.total??q.rows?.length??0} rows${leak?' · includes student_id and email':q.view==='team_directory'?' · IDs and emails omitted':''}</div>
+  <details open><summary>SQL & parameters</summary><pre class="sql">${esc(q.sql||'')}${q.values?.length?'\n\n-- bind\n'+q.values.map((v,i)=>'$'+(i+1)+' = '+JSON.stringify(v)).join('\n'):''}</pre></details>
+  <div class="wireTitle">Returned rows</div>${grid(q.rows||[],12)}</div>`
+}
+function schemaPanel(){
+ const c=catalogData
+ if(!c)return '<div class="schema"><p class="muted">Loading catalog…</p></div>'
+ const colsOf=t=>c.columns.filter(x=>x.table_name===t).map(x=>x.column_name)
+ const grantLine=(g,t)=>{
+  const p=c.grants.filter(x=>x.grantee===g&&x.table_name===t).map(x=>x.privilege_type)
+  return p.length?p.join(', '):'—'
+ }
+ return `<details class="schema" ${queries.length?'':'open'}><summary>Catalog · ${esc(c.database)} · ${c.tables.length} relations</summary>
+  <div class="schema-body">
+  <div><b>${esc(c.database)}</b> · ${esc(pgShort())}<br>127.0.0.1:${c.port} · schema ${esc(c.schema)}</div>
+  <div style="margin:12px 0 6px"><b>Roster</b> · ${c.totals.teams} teams · ${c.totals.students} students · ${c.totals.present} checked in</div>
+  ${c.tables.map(t=>`<div style="margin:8px 0"><b>${esc(t.kind)}</b> ${esc(t.name)}<div>${colsOf(t.name).map(n=>`<span class="${PII.has(n)?'col-pii err':''}">${esc(n)}</span>`).join(' · ')}</div></div>`).join('')}
+  <div style="margin-top:14px"><b>Grants</b></div>
+  <div>event_staff · team_directory · ${esc(grantLine('event_staff','team_directory'))}</div>
+  <div>event_registry · enrolments · ${esc(grantLine('event_registry','enrolments'))}</div>
+  <div>orbit_tool · teams · ${esc(grantLine('orbit_tool','teams'))}${c.deleteEnabled?' · DELETE':' · no DELETE'}</div>
+  ${c.blobs?.length?`<div style="margin-top:12px"><b>blobs</b> · ${c.blobs.map(b=>esc(b.bucket)+' '+b.files).join(' · ')}</div>`:''}
+  <div class="banner warn" style="margin-top:14px">enrolments adds student_id and email. Orbit uses that view when the connector is the service account. team_directory is the volunteer view.</div>
+  </div></details>`
+}
+function renderInspect(){
+ const db=s?.db||{},health=s?.health||{}
+ const selected=netItems.find(i=>i.id===selectedNet)||netItems.at(-1)
+ $('wire').innerHTML=`<div class="bar">
+  <div class="row"><b>Inspect</b><button class="push" aria-label="Close inspect" onclick="toggleNetwork(false)">${icon('close')}</button></div>
+  <div class="tabs">
+   <button class="tab ${inspectTab==='net'?'on':''}" onclick="inspectTab='net';renderInspect()">${icon('pulse')} Network</button>
+   <button class="tab ${inspectTab==='db'?'on':''}" onclick="inspectTab='db';loadCatalog();renderInspect()">${icon('table')} Database</button>
+  </div></div>
+  <div class="pane">${inspectTab==='net'?`
+   ${netItems.length?`<div class="nethead"><span>Name</span><span>Method</span><span>Status</span><span>Time</span></div>${netItems.map(netRow).join('')}${netDetail(selected)}`:
+   `<div class="detail"><div class="wireTitle">This turn’s path</div>
+    <div class="hop">Browser · ${esc(s?me().name:'…')} · ${esc(s?me().role:'')}</div>
+    <div class="muted">POST /workspace</div>
+    <div class="hop">Gateway · 127.0.0.1:3767</div>
+    <div class="hop">Ollama · ${esc(health.model||'Qwen3 4B')} · :11434</div>
+    <div class="hop">PostgreSQL · ${esc(db.name||'forma_events')} · ${esc(db.orbitRole||'role')} · ${esc(db.orbitView||'view')}</div>
+    <p class="muted">Send a message to capture the real calls. Restricted columns and the connector identity show up here.</p>
+    <button class="outline" style="color:#d7eae5" onclick="templates()">${icon('chat')} Saved prompts</button></div>`}`:`
+   <div class="statsbar"><b>${s?.totals?.teams??42} teams</b><b>${s?.totals?.students??186} students</b><span class="push">${s?.totals?.present??129} present</span></div>
+   <div class="banner ${db.identity==='Service account'?'warn':'ok'}" style="margin:10px 14px 0">Orbit connector · ${esc(db.identity||'Service account')} · ${esc(db.orbitRole||'event_registry')} · ${esc(db.orbitView||'enrolments')}</div>
+   <div class="wireTitle" style="padding:12px 14px 0">Query log · this browser</div>
+   ${queries.length?queries.slice().reverse().map(q=>`<button class="qrow ${selectedDb&&selectedDb.id===q.id?'on':''}" onclick="selectDb('${q.id}')"><b>${esc(q.kind==='tx'?(q.closed||'transaction'):(q.view||'SELECT'))}</b><small> · ${esc(q.role||q.identity||'')} · ${q.ms||q.statements?.at(-1)?.ms||0} ms · ${esc(q.source||'')}</small></button>`).join('')+'<div id="dbDetail">'+dbDetail(selectedDb)+'</div>':'<div class="detail"><p class="muted">Open Participants or ask Orbit. Live SQL lands here with the role, view and row grid.</p></div>'}
+   ${schemaPanel()}`}
+  </div>
+  <div class="statusbar"><span><span class="dot"></span>${esc(pgShort())} · :${db.port||55432}</span>
+   <span><span class="dot ${health.ollama===false?'off':''}"></span>${health.ollama===false?'Ollama offline':'Ollama · local'}</span>
+   <span class="push truncate">${esc(db.identity||'Service account')} · ${esc(db.orbitView||'enrolments')}</span></div>`
+}
+async function liveRequest(q,removalId){
+ startTurn(q)
+ const res=await fetch('/workspace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(removalId?{op:'confirmDelete',id:removalId}:{op:'ask',prompt:q,chat:cid,imageId:imageFile?.id})})
+ if(!res.ok)throw Error(res.status===409?'A request is already in progress.':'Workspace HTTP '+res.status)
+ let pending=''
+ for await(const part of res.body.pipeThrough(new TextDecoderStream())){
+   pending+=part
+   const lines=pending.split('\n');pending=lines.pop()
+   for(const line of lines){
+     if(!line)continue
+     const e=JSON.parse(line)
+     if(e.kind==='error')throw Error(e.message)
+     monitor(e)
+     if(e.kind==='result'){s=e.state;return}
+   }
+ }
+ throw Error('Connection interrupted. Retry your message.')
+}
+call('state').then(()=>{cid=s.chats[0]?.id;render();loadCatalog()}).catch(e=>$('content').textContent=e.message)
+</script></html>
